@@ -21,7 +21,7 @@ An AI-powered business kit generator. Users describe their skill, and 8 speciali
 
 ## Frontend Pages
 
-- `HomeView.vue` — Landing page with hero, tabs (Team / Headquarters), active + recent missions
+- `HomeView.vue` — Landing page with hero, YouTube product overview embed, tabs (Team / Headquarters), active + recent missions
 - `MissionsView.vue` — All hustles list + create hustle flow; "View Kit" button on cards
 - `MissionChatView.vue` — Chat with agents during a mission; "View Kit" button in header
 - `KitView.vue` — **Kit Delivery View** — 8-tab business kit display with:
@@ -31,8 +31,8 @@ An AI-powered business kit generator. Users describe their skill, and 8 speciali
   - Download full kit as .txt
   - Regenerate button (calls LLM or uses rich templates as fallback)
 - `AgentOffice3D.vue` — Split-pane 3D office scene (scene + activity feed) with:
-  - 8 department rooms with colored back walls, doorway openings, desks, monitors, chairs, plants
-  - Full-body SVG avatars with distinct clothing styles (suits, hoodies, blazers, etc.) and accessories (glasses, headphones, earrings)
+  - 8 department rooms with gradient backgrounds, glass front panels, enhanced shadow/depth effects, glowing active states
+  - Cute cartoon-style full-body SVG avatars with cheek blush, colored irises, highlight dots, distinct clothing (suits, hoodies, blazers, etc.) and accessories (glasses, headphones, earrings, shield badges)
   - State-aware positioning: agents sit at conference table during planning/briefing, move to desks during execution
   - Doorway-based pathfinding: agents walk through doorways and hallways, routing via side corridors for cross-row travel
   - Presentation room with large screen and podium — clickable to open presentation panel showing agent deliverables/options

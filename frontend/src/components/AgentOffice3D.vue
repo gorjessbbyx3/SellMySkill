@@ -585,34 +585,42 @@ const BODY_DATA = {
   team_leader: {
     skin: '#F5CBA7', hair: '#1C0F0A', shirt: '#1a3a5c', tie: '#58a6ff', pants: '#0d1a2a',
     style: 'suit', hairStyle: 'short', accessory: 'tie',
+    cheeks: '#E8A080', eyeColor: '#3a6090',
   },
   market_researcher: {
     skin: '#D4A76A', hair: '#8B4513', shirt: '#5c3a1a', tie: null, pants: '#3a2510',
     style: 'blazer', hairStyle: 'curly', accessory: 'glasses',
+    cheeks: '#C09060', eyeColor: '#6B4513',
   },
   product_strategist: {
     skin: '#FDDBB4', hair: '#7B3F9E', shirt: '#3a1a5c', tie: null, pants: '#1a0d2e',
     style: 'modern', hairStyle: 'styled', accessory: 'star',
+    cheeks: '#F0B090', eyeColor: '#5B3080',
   },
   core_engineer: {
     skin: '#C68642', hair: '#1a1a2e', shirt: '#1a2a1a', tie: null, pants: '#0d1a0d',
     style: 'hoodie', hairStyle: 'buzz', accessory: 'headphones',
+    cheeks: '#B07030', eyeColor: '#1a1a2e',
   },
   integration_engineer: {
     skin: '#E8BEA8', hair: '#D4980A', shirt: '#2a2a2a', tie: null, pants: '#1a1a1a',
     style: 'polo', hairStyle: 'hat', accessory: 'badge',
+    cheeks: '#D09880', eyeColor: '#8B6914',
   },
   tester_compliance: {
     skin: '#B5784C', hair: '#2E4053', shirt: '#1a2a3a', tie: null, pants: '#0d1520',
-    style: 'vest', hairStyle: 'long', accessory: null,
+    style: 'vest', hairStyle: 'long', accessory: 'shield',
+    cheeks: '#A06838', eyeColor: '#2E4053',
   },
   sales_marketing: {
     skin: '#FDD2C1', hair: '#C0392B', shirt: '#5c1a2a', tie: null, pants: '#2a0d15',
     style: 'blouse', hairStyle: 'flowing', accessory: 'earrings',
+    cheeks: '#F0A0A0', eyeColor: '#2E7D32',
   },
   fundraising_ops: {
     skin: '#8D5524', hair: '#1C1C1C', shirt: '#1a1a1a', tie: null, pants: '#0d0d0d',
     style: 'suit', hairStyle: 'fade', accessory: 'glasses',
+    cheeks: '#7D4514', eyeColor: '#1C1C1C',
   },
 }
 
@@ -633,27 +641,43 @@ function getBodySvg(agentId, color, size = 48) {
   const w = size
   const h = Math.round(size * 80 / 48)
   const r = size / 48
+  const cheeks = data.cheeks || data.skin
+  const eyeColor = data.eyeColor || '#2a1a10'
   let svg = ''
 
   svg += drawHair(data, r)
-  svg += `<ellipse cx="${24*r}" cy="${16*r}" rx="${12*r}" ry="${13*r}" fill="${data.skin}"/>`
-  svg += `<rect x="${20*r}" y="${26*r}" width="${8*r}" height="${6*r}" rx="${3*r}" fill="${data.skin}"/>`
+
+  svg += `<ellipse cx="${24*r}" cy="${17*r}" rx="${13*r}" ry="${14*r}" fill="${data.skin}"/>`
+  svg += `<ellipse cx="${24*r}" cy="${18*r}" rx="${12*r}" ry="${12*r}" fill="${data.skin}"/>`
+
+  svg += `<ellipse cx="${15*r}" cy="${22*r}" rx="${3.5*r}" ry="${2.5*r}" fill="${cheeks}" opacity="0.25"/>`
+  svg += `<ellipse cx="${33*r}" cy="${22*r}" rx="${3.5*r}" ry="${2.5*r}" fill="${cheeks}" opacity="0.25"/>`
+
+  svg += `<rect x="${20*r}" y="${27*r}" width="${8*r}" height="${7*r}" rx="${3*r}" fill="${data.skin}"/>`
 
   if (data.accessory === 'glasses') {
-    svg += `<circle cx="${18*r}" cy="${15*r}" r="${4*r}" fill="none" stroke="#4a4a4a" stroke-width="${1.2*r}"/>`
-    svg += `<circle cx="${30*r}" cy="${15*r}" r="${4*r}" fill="none" stroke="#4a4a4a" stroke-width="${1.2*r}"/>`
-    svg += `<line x1="${22*r}" y1="${15*r}" x2="${26*r}" y2="${15*r}" stroke="#4a4a4a" stroke-width="${1*r}"/>`
+    svg += `<rect x="${12.5*r}" y="${14*r}" width="${9*r}" height="${7*r}" rx="${2.5*r}" fill="none" stroke="#555" stroke-width="${1.2*r}"/>`
+    svg += `<rect x="${26.5*r}" y="${14*r}" width="${9*r}" height="${7*r}" rx="${2.5*r}" fill="none" stroke="#555" stroke-width="${1.2*r}"/>`
+    svg += `<line x1="${21.5*r}" y1="${17*r}" x2="${26.5*r}" y2="${17*r}" stroke="#555" stroke-width="${0.8*r}"/>`
+    svg += `<line x1="${12.5*r}" y1="${16*r}" x2="${9*r}" y2="${15*r}" stroke="#555" stroke-width="${0.8*r}"/>`
+    svg += `<line x1="${35.5*r}" y1="${16*r}" x2="${39*r}" y2="${15*r}" stroke="#555" stroke-width="${0.8*r}"/>`
   }
 
-  svg += `<ellipse cx="${18*r}" cy="${15*r}" rx="${3*r}" ry="${2.5*r}" fill="white"/>`
-  svg += `<ellipse cx="${30*r}" cy="${15*r}" rx="${3*r}" ry="${2.5*r}" fill="white"/>`
-  svg += `<circle cx="${18.5*r}" cy="${15.5*r}" r="${1.8*r}" fill="#2a1a10"/>`
-  svg += `<circle cx="${30.5*r}" cy="${15.5*r}" r="${1.8*r}" fill="#2a1a10"/>`
-  svg += `<circle cx="${19.5*r}" cy="${14.5*r}" r="${0.6*r}" fill="white"/>`
-  svg += `<circle cx="${31.5*r}" cy="${14.5*r}" r="${0.6*r}" fill="white"/>`
+  svg += `<ellipse cx="${17*r}" cy="${17*r}" rx="${3.5*r}" ry="${3*r}" fill="white"/>`
+  svg += `<ellipse cx="${31*r}" cy="${17*r}" rx="${3.5*r}" ry="${3*r}" fill="white"/>`
+  svg += `<circle cx="${17.8*r}" cy="${17.5*r}" r="${2*r}" fill="${eyeColor}"/>`
+  svg += `<circle cx="${31.8*r}" cy="${17.5*r}" r="${2*r}" fill="${eyeColor}"/>`
+  svg += `<circle cx="${18.5*r}" cy="${16.8*r}" r="${0.8*r}" fill="white"/>`
+  svg += `<circle cx="${32.5*r}" cy="${16.8*r}" r="${0.8*r}" fill="white"/>`
+  svg += `<circle cx="${17.2*r}" cy="${18.2*r}" r="${0.4*r}" fill="white" opacity="0.5"/>`
+  svg += `<circle cx="${31.2*r}" cy="${18.2*r}" r="${0.4*r}" fill="white" opacity="0.5"/>`
 
-  svg += `<path d="M ${20*r} ${20*r} Q ${24*r} ${22*r} ${28*r} ${20*r}" stroke="#B07060" stroke-width="${1*r}" fill="none" stroke-linecap="round"/>`
-  svg += `<path d="M ${18*r} ${24*r} Q ${24*r} ${28*r} ${30*r} ${24*r}" stroke="#C07070" stroke-width="${1.8*r}" fill="none" stroke-linecap="round"/>`
+  svg += `<ellipse cx="${17*r}" cy="${13*r}" rx="${4*r}" ry="${0.8*r}" fill="${data.hair}" opacity="0.3"/>`
+  svg += `<ellipse cx="${31*r}" cy="${13*r}" rx="${4*r}" ry="${0.8*r}" fill="${data.hair}" opacity="0.3"/>`
+
+  svg += `<path d="M ${20*r} ${21*r} Q ${24*r} ${22.5*r} ${28*r} ${21*r}" stroke="#B07060" stroke-width="${0.8*r}" fill="none" stroke-linecap="round"/>`
+
+  svg += `<path d="M ${21*r} ${24.5*r} Q ${24*r} ${27*r} ${27*r} ${24.5*r}" stroke="#D08080" stroke-width="${1.2*r}" fill="none" stroke-linecap="round"/>`
 
   svg += drawBody(data, r)
 
@@ -664,19 +688,29 @@ function getBodySvg(agentId, color, size = 48) {
   svg += `<ellipse cx="${30*r}" cy="${73*r}" rx="${5*r}" ry="${2.5*r}" fill="#2a2a2a"/>`
 
   if (data.accessory === 'headphones') {
-    svg += `<path d="M ${8*r} ${12*r} Q ${8*r} ${2*r} ${24*r} ${2*r} Q ${40*r} ${2*r} ${40*r} ${12*r}" stroke="#444" stroke-width="${2.5*r}" fill="none"/>`
-    svg += `<rect x="${5*r}" y="${10*r}" width="${6*r}" height="${8*r}" rx="${3*r}" fill="#3fb950" opacity="0.6"/>`
-    svg += `<rect x="${37*r}" y="${10*r}" width="${6*r}" height="${8*r}" rx="${3*r}" fill="#3fb950" opacity="0.6"/>`
+    svg += `<path d="M ${8*r} ${12*r} Q ${8*r} ${1*r} ${24*r} ${1*r} Q ${40*r} ${1*r} ${40*r} ${12*r}" stroke="#555" stroke-width="${2.5*r}" fill="none"/>`
+    svg += `<rect x="${4*r}" y="${10*r}" width="${7*r}" height="${9*r}" rx="${3.5*r}" fill="#3fb950" opacity="0.7"/>`
+    svg += `<rect x="${37*r}" y="${10*r}" width="${7*r}" height="${9*r}" rx="${3.5*r}" fill="#3fb950" opacity="0.7"/>`
+    svg += `<rect x="${5.5*r}" y="${12*r}" width="${4*r}" height="${5*r}" rx="${2*r}" fill="#2d8a4e" opacity="0.4"/>`
+    svg += `<rect x="${38.5*r}" y="${12*r}" width="${4*r}" height="${5*r}" rx="${2*r}" fill="#2d8a4e" opacity="0.4"/>`
   }
   if (data.accessory === 'star') {
-    svg += `<path d="M ${38*r} ${6*r} L ${39*r} ${9*r} L ${42*r} ${9*r} L ${40*r} ${11*r} L ${41*r} ${14*r} L ${38*r} ${12*r} L ${35*r} ${14*r} L ${36*r} ${11*r} L ${34*r} ${9*r} L ${37*r} ${9*r} Z" fill="#FFD700" opacity="0.9"/>`
+    svg += `<path d="M ${38*r} ${6*r} L ${39.5*r} ${9*r} L ${43*r} ${9.5*r} L ${40.5*r} ${11.5*r} L ${41.5*r} ${15*r} L ${38*r} ${13*r} L ${34.5*r} ${15*r} L ${35.5*r} ${11.5*r} L ${33*r} ${9.5*r} L ${36.5*r} ${9*r} Z" fill="#FFD700" opacity="0.9"/>`
+    svg += `<circle cx="${38*r}" cy="${11*r}" r="${1.5*r}" fill="#FFF8DC" opacity="0.4"/>`
   }
   if (data.accessory === 'earrings') {
-    svg += `<circle cx="${8*r}" cy="${20*r}" r="${1.5*r}" fill="#FFD700" opacity="0.7"/>`
-    svg += `<circle cx="${40*r}" cy="${20*r}" r="${1.5*r}" fill="#FFD700" opacity="0.7"/>`
+    svg += `<circle cx="${8*r}" cy="${22*r}" r="${2*r}" fill="#FFD700" opacity="0.8"/>`
+    svg += `<circle cx="${8*r}" cy="${22*r}" r="${1*r}" fill="#FFF8DC" opacity="0.4"/>`
+    svg += `<circle cx="${40*r}" cy="${22*r}" r="${2*r}" fill="#FFD700" opacity="0.8"/>`
+    svg += `<circle cx="${40*r}" cy="${22*r}" r="${1*r}" fill="#FFF8DC" opacity="0.4"/>`
   }
   if (data.accessory === 'badge') {
-    svg += `<rect x="${10*r}" y="${38*r}" width="${6*r}" height="${4*r}" rx="${1*r}" fill="#79c0ff" opacity="0.5"/>`
+    svg += `<rect x="${9*r}" y="${37*r}" width="${7*r}" height="${5*r}" rx="${1.5*r}" fill="#79c0ff" opacity="0.6"/>`
+    svg += `<circle cx="${12.5*r}" cy="${39.5*r}" r="${1*r}" fill="white" opacity="0.4"/>`
+  }
+  if (data.accessory === 'shield') {
+    svg += `<path d="M ${38*r} ${36*r} L ${43*r} ${38*r} L ${43*r} ${42*r} Q ${43*r} ${46*r} ${38*r} ${48*r} Q ${33*r} ${46*r} ${33*r} ${42*r} L ${33*r} ${38*r} Z" fill="#3fb950" opacity="0.4" stroke="#3fb950" stroke-width="${0.5*r}"/>`
+    svg += `<path d="M ${36*r} ${42*r} L ${38*r} ${44*r} L ${41*r} ${40*r}" stroke="white" stroke-width="${1*r}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>`
   }
 
   return `<svg viewBox="0 0 48 80" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`
@@ -686,36 +720,46 @@ function drawHair(data, r) {
   let svg = ''
   switch (data.hairStyle) {
     case 'short':
-      svg += `<path d="M ${7*r} ${14*r} Q ${24*r} ${-2*r} ${41*r} ${14*r} Q ${38*r} ${6*r} ${24*r} ${4*r} Q ${10*r} ${6*r} ${7*r} ${14*r} Z" fill="${data.hair}"/>`
-      svg += `<rect x="${14*r}" y="${4*r}" width="${20*r}" height="${8*r}" rx="${2*r}" fill="${data.hair}"/>`
+      svg += `<path d="M ${7*r} ${14*r} Q ${24*r} ${-2*r} ${41*r} ${14*r} Q ${38*r} ${6*r} ${24*r} ${3*r} Q ${10*r} ${6*r} ${7*r} ${14*r} Z" fill="${data.hair}"/>`
+      svg += `<rect x="${13*r}" y="${3*r}" width="${22*r}" height="${9*r}" rx="${3*r}" fill="${data.hair}"/>`
+      svg += `<path d="M ${16*r} ${4*r} Q ${24*r} ${1*r} ${32*r} ${4*r}" stroke="${data.hair}" stroke-width="${3*r}" fill="none" opacity="0.6"/>`
       break
     case 'curly':
-      svg += `<path d="M ${7*r} ${12*r} Q ${4*r} ${35*r} ${8*r} ${40*r}" stroke="${data.hair}" stroke-width="${7*r}" fill="none" stroke-linecap="round"/>`
-      svg += `<path d="M ${41*r} ${12*r} Q ${44*r} ${35*r} ${40*r} ${40*r}" stroke="${data.hair}" stroke-width="${7*r}" fill="none" stroke-linecap="round"/>`
+      svg += `<path d="M ${7*r} ${12*r} Q ${3*r} ${28*r} ${6*r} ${35*r} Q ${4*r} ${38*r} ${8*r} ${40*r}" stroke="${data.hair}" stroke-width="${7*r}" fill="none" stroke-linecap="round"/>`
+      svg += `<path d="M ${41*r} ${12*r} Q ${45*r} ${28*r} ${42*r} ${35*r} Q ${44*r} ${38*r} ${40*r} ${40*r}" stroke="${data.hair}" stroke-width="${7*r}" fill="none" stroke-linecap="round"/>`
       svg += `<path d="M ${7*r} ${10*r} Q ${24*r} ${-4*r} ${41*r} ${10*r} L ${41*r} ${20*r} Q ${24*r} ${10*r} ${7*r} ${20*r} Z" fill="${data.hair}"/>`
+      svg += `<circle cx="${9*r}" cy="${18*r}" r="${3*r}" fill="${data.hair}" opacity="0.7"/>`
+      svg += `<circle cx="${39*r}" cy="${18*r}" r="${3*r}" fill="${data.hair}" opacity="0.7"/>`
       break
     case 'styled':
-      svg += `<path d="M ${6*r} ${12*r} Q ${2*r} ${5*r} ${8*r} ${2*r} Q ${14*r} ${-2*r} ${20*r} ${2*r} Q ${24*r} ${-2*r} ${28*r} ${2*r} Q ${34*r} ${-2*r} ${38*r} ${2*r} Q ${44*r} ${5*r} ${42*r} ${12*r}" fill="${data.hair}"/>`
+      svg += `<path d="M ${6*r} ${12*r} Q ${2*r} ${5*r} ${8*r} ${1*r} Q ${14*r} ${-3*r} ${20*r} ${1*r} Q ${24*r} ${-3*r} ${28*r} ${1*r} Q ${34*r} ${-3*r} ${38*r} ${1*r} Q ${44*r} ${5*r} ${42*r} ${12*r}" fill="${data.hair}"/>`
+      svg += `<path d="M ${14*r} ${3*r} Q ${20*r} ${-1*r} ${26*r} ${2*r}" stroke="${data.hair}" stroke-width="${4*r}" fill="none" opacity="0.5"/>`
       break
     case 'buzz':
-      svg += `<path d="M ${8*r} ${14*r} Q ${24*r} ${2*r} ${40*r} ${14*r} L ${40*r} ${10*r} Q ${24*r} ${4*r} ${8*r} ${10*r} Z" fill="${data.hair}"/>`
+      svg += `<path d="M ${8*r} ${14*r} Q ${24*r} ${1*r} ${40*r} ${14*r} L ${40*r} ${10*r} Q ${24*r} ${3*r} ${8*r} ${10*r} Z" fill="${data.hair}"/>`
+      svg += `<ellipse cx="${24*r}" cy="${7*r}" rx="${12*r}" ry="${5*r}" fill="${data.hair}" opacity="0.5"/>`
       break
     case 'hat':
-      svg += `<path d="M ${5*r} ${10*r} Q ${24*r} ${-2*r} ${43*r} ${10*r} L ${43*r} ${14*r} L ${5*r} ${14*r} Z" fill="#2a2a2a"/>`
-      svg += `<path d="M ${3*r} ${12*r} Q ${24*r} ${4*r} ${45*r} ${12*r} L ${45*r} ${16*r} L ${3*r} ${16*r} Z" fill="#1a1a1a"/>`
+      svg += `<path d="M ${5*r} ${10*r} Q ${24*r} ${-3*r} ${43*r} ${10*r} L ${43*r} ${14*r} L ${5*r} ${14*r} Z" fill="#2a2a2a"/>`
+      svg += `<path d="M ${2*r} ${12*r} Q ${24*r} ${3*r} ${46*r} ${12*r} L ${46*r} ${16*r} L ${2*r} ${16*r} Z" fill="#1a1a1a"/>`
       svg += `<path d="M ${5*r} ${14*r} Q ${24*r} ${6*r} ${43*r} ${14*r}" stroke="${data.hair}" stroke-width="${3*r}" fill="none"/>`
+      svg += `<rect x="${16*r}" y="${5*r}" width="${16*r}" height="${2*r}" rx="${1*r}" fill="rgba(255,255,255,0.08)"/>`
       break
     case 'long':
-      svg += `<path d="M ${7*r} ${14*r} Q ${24*r} ${-2*r} ${41*r} ${14*r} L ${42*r} ${30*r} Q ${38*r} ${35*r} ${34*r} ${32*r} Q ${24*r} ${38*r} ${14*r} ${32*r} Q ${10*r} ${35*r} ${6*r} ${30*r} Z" fill="${data.hair}"/>`
-      svg += `<ellipse cx="${24*r}" cy="${8*r}" rx="${14*r}" ry="${7*r}" fill="${data.hair}"/>`
+      svg += `<path d="M ${7*r} ${14*r} Q ${24*r} ${-3*r} ${41*r} ${14*r} L ${42*r} ${32*r} Q ${38*r} ${36*r} ${34*r} ${33*r} Q ${24*r} ${39*r} ${14*r} ${33*r} Q ${10*r} ${36*r} ${6*r} ${32*r} Z" fill="${data.hair}"/>`
+      svg += `<ellipse cx="${24*r}" cy="${7*r}" rx="${15*r}" ry="${8*r}" fill="${data.hair}"/>`
+      svg += `<path d="M ${10*r} ${20*r} Q ${8*r} ${28*r} ${9*r} ${32*r}" stroke="${data.hair}" stroke-width="${3*r}" fill="none" opacity="0.4"/>`
       break
     case 'flowing':
-      svg += `<path d="M ${6*r} ${10*r} Q ${-2*r} ${5*r} ${4*r} ${0*r} Q ${12*r} ${-4*r} ${24*r} ${0*r} Q ${36*r} ${-4*r} ${44*r} ${0*r} Q ${50*r} ${5*r} ${42*r} ${10*r}" fill="${data.hair}"/>`
-      svg += `<path d="M ${6*r} ${10*r} Q ${4*r} ${22*r} ${7*r} ${30*r}" stroke="${data.hair}" stroke-width="${8*r}" fill="none" stroke-linecap="round"/>`
+      svg += `<path d="M ${6*r} ${10*r} Q ${-2*r} ${4*r} ${4*r} ${-1*r} Q ${12*r} ${-5*r} ${24*r} ${-1*r} Q ${36*r} ${-5*r} ${44*r} ${-1*r} Q ${50*r} ${4*r} ${42*r} ${10*r}" fill="${data.hair}"/>`
+      svg += `<path d="M ${6*r} ${10*r} Q ${3*r} ${20*r} ${5*r} ${28*r} Q ${4*r} ${32*r} ${7*r} ${34*r}" stroke="${data.hair}" stroke-width="${8*r}" fill="none" stroke-linecap="round"/>`
+      svg += `<path d="M ${42*r} ${10*r} Q ${44*r} ${18*r} ${42*r} ${24*r}" stroke="${data.hair}" stroke-width="${5*r}" fill="none" stroke-linecap="round" opacity="0.6"/>`
       break
     case 'fade':
-      svg += `<ellipse cx="${24*r}" cy="${8*r}" rx="${14*r}" ry="${7*r}" fill="${data.hair}"/>`
-      svg += `<rect x="${10*r}" y="${6*r}" width="${28*r}" height="${6*r}" rx="${2*r}" fill="${data.hair}" opacity="0.8"/>`
+      svg += `<ellipse cx="${24*r}" cy="${7*r}" rx="${15*r}" ry="${8*r}" fill="${data.hair}"/>`
+      svg += `<rect x="${10*r}" y="${5*r}" width="${28*r}" height="${7*r}" rx="${3*r}" fill="${data.hair}" opacity="0.8"/>`
+      svg += `<path d="M ${12*r} ${12*r} L ${12*r} ${16*r}" stroke="${data.hair}" stroke-width="${2*r}" opacity="0.3"/>`
+      svg += `<path d="M ${36*r} ${12*r} L ${36*r} ${16*r}" stroke="${data.hair}" stroke-width="${2*r}" opacity="0.3"/>`
       break
   }
   return svg
@@ -723,82 +767,92 @@ function drawHair(data, r) {
 
 function drawBody(data, r) {
   let svg = ''
+  const skinShadow = data.skin + '88'
   switch (data.style) {
     case 'suit':
       svg += `<rect x="${8*r}" y="${32*r}" width="${32*r}" height="${24*r}" rx="${5*r}" fill="${data.shirt}"/>`
-      svg += `<path d="M ${16*r} ${32*r} L ${14*r} ${38*r} L ${34*r} ${38*r} L ${32*r} ${32*r}" fill="${data.shirt}" stroke="rgba(255,255,255,0.1)" stroke-width="${0.5*r}"/>`
+      svg += `<rect x="${8*r}" y="${32*r}" width="${32*r}" height="${24*r}" rx="${5*r}" fill="rgba(0,0,0,0.15)"/>`
+      svg += `<path d="M ${16*r} ${32*r} L ${13*r} ${40*r} L ${22*r} ${40*r} L ${24*r} ${32*r}" fill="rgba(255,255,255,0.06)"/>`
+      svg += `<path d="M ${32*r} ${32*r} L ${35*r} ${40*r} L ${26*r} ${40*r} L ${24*r} ${32*r}" fill="rgba(255,255,255,0.06)"/>`
       if (data.tie) {
-        svg += `<path d="M ${22*r} ${33*r} L ${24*r} ${46*r} L ${26*r} ${33*r} L ${24*r} ${31*r} Z" fill="${data.tie}" opacity="0.8"/>`
+        svg += `<path d="M ${22.5*r} ${33*r} L ${24*r} ${47*r} L ${25.5*r} ${33*r} L ${24*r} ${31*r} Z" fill="${data.tie}" opacity="0.85"/>`
+        svg += `<path d="M ${23*r} ${33*r} L ${24*r} ${36*r} L ${25*r} ${33*r}" fill="rgba(255,255,255,0.1)"/>`
       }
-      svg += `<line x1="${24*r}" y1="${32*r}" x2="${24*r}" y2="${50*r}" stroke="rgba(255,255,255,0.05)" stroke-width="${1*r}"/>`
-      svg += `<circle cx="${20*r}" cy="${36*r}" r="${1*r}" fill="rgba(255,255,255,0.15)"/>`
-      svg += `<circle cx="${20*r}" cy="${42*r}" r="${1*r}" fill="rgba(255,255,255,0.15)"/>`
+      svg += `<line x1="${24*r}" y1="${32*r}" x2="${24*r}" y2="${50*r}" stroke="rgba(255,255,255,0.04)" stroke-width="${1*r}"/>`
+      svg += `<circle cx="${20*r}" cy="${37*r}" r="${1*r}" fill="rgba(255,255,255,0.15)"/>`
+      svg += `<circle cx="${20*r}" cy="${43*r}" r="${1*r}" fill="rgba(255,255,255,0.15)"/>`
       svg += `<rect x="${4*r}" y="${34*r}" width="${6*r}" height="${16*r}" rx="${3*r}" fill="${data.shirt}"/>`
       svg += `<rect x="${38*r}" y="${34*r}" width="${6*r}" height="${16*r}" rx="${3*r}" fill="${data.shirt}"/>`
-      svg += `<ellipse cx="${7*r}" cy="${52*r}" rx="${3*r}" ry="${3*r}" fill="${data.skin}"/>`
-      svg += `<ellipse cx="${41*r}" cy="${52*r}" rx="${3*r}" ry="${3*r}" fill="${data.skin}"/>`
+      svg += `<ellipse cx="${7*r}" cy="${52*r}" rx="${3.5*r}" ry="${3.5*r}" fill="${data.skin}"/>`
+      svg += `<ellipse cx="${41*r}" cy="${52*r}" rx="${3.5*r}" ry="${3.5*r}" fill="${data.skin}"/>`
       break
     case 'blazer':
       svg += `<rect x="${8*r}" y="${32*r}" width="${32*r}" height="${24*r}" rx="${5*r}" fill="${data.shirt}"/>`
-      svg += `<path d="M ${14*r} ${32*r} L ${12*r} ${36*r} L ${20*r} ${36*r} L ${22*r} ${32*r}" fill="rgba(255,255,255,0.08)"/>`
-      svg += `<path d="M ${26*r} ${32*r} L ${28*r} ${36*r} L ${36*r} ${36*r} L ${34*r} ${32*r}" fill="rgba(255,255,255,0.08)"/>`
+      svg += `<path d="M ${14*r} ${32*r} L ${12*r} ${38*r} L ${21*r} ${38*r} L ${23*r} ${32*r}" fill="rgba(255,255,255,0.07)"/>`
+      svg += `<path d="M ${34*r} ${32*r} L ${36*r} ${38*r} L ${27*r} ${38*r} L ${25*r} ${32*r}" fill="rgba(255,255,255,0.07)"/>`
+      svg += `<rect x="${21*r}" y="${33*r}" width="${6*r}" height="${10*r}" rx="${2*r}" fill="rgba(255,255,255,0.04)"/>`
       svg += `<rect x="${4*r}" y="${34*r}" width="${6*r}" height="${16*r}" rx="${3*r}" fill="${data.shirt}"/>`
       svg += `<rect x="${38*r}" y="${34*r}" width="${6*r}" height="${16*r}" rx="${3*r}" fill="${data.shirt}"/>`
-      svg += `<ellipse cx="${7*r}" cy="${52*r}" rx="${3*r}" ry="${3*r}" fill="${data.skin}"/>`
-      svg += `<ellipse cx="${41*r}" cy="${52*r}" rx="${3*r}" ry="${3*r}" fill="${data.skin}"/>`
+      svg += `<ellipse cx="${7*r}" cy="${52*r}" rx="${3.5*r}" ry="${3.5*r}" fill="${data.skin}"/>`
+      svg += `<ellipse cx="${41*r}" cy="${52*r}" rx="${3.5*r}" ry="${3.5*r}" fill="${data.skin}"/>`
       break
     case 'modern':
       svg += `<rect x="${8*r}" y="${32*r}" width="${32*r}" height="${24*r}" rx="${5*r}" fill="${data.shirt}"/>`
-      svg += `<path d="M ${18*r} ${32*r} Q ${24*r} ${36*r} ${30*r} ${32*r}" fill="${data.shirt}" stroke="rgba(255,255,255,0.1)" stroke-width="${0.5*r}"/>`
-      svg += `<circle cx="${15*r}" cy="${40*r}" r="${1.5*r}" fill="#FFD700" opacity="0.4"/>`
+      svg += `<path d="M ${18*r} ${32*r} Q ${24*r} ${37*r} ${30*r} ${32*r}" fill="rgba(255,255,255,0.06)"/>`
+      svg += `<circle cx="${15*r}" cy="${40*r}" r="${1.5*r}" fill="#FFD700" opacity="0.35"/>`
+      svg += `<circle cx="${15*r}" cy="${46*r}" r="${1.2*r}" fill="#FFD700" opacity="0.25"/>`
       svg += `<rect x="${4*r}" y="${34*r}" width="${6*r}" height="${16*r}" rx="${3*r}" fill="${data.shirt}"/>`
       svg += `<rect x="${38*r}" y="${34*r}" width="${6*r}" height="${16*r}" rx="${3*r}" fill="${data.shirt}"/>`
-      svg += `<ellipse cx="${7*r}" cy="${52*r}" rx="${3*r}" ry="${3*r}" fill="${data.skin}"/>`
-      svg += `<ellipse cx="${41*r}" cy="${52*r}" rx="${3*r}" ry="${3*r}" fill="${data.skin}"/>`
+      svg += `<ellipse cx="${7*r}" cy="${52*r}" rx="${3.5*r}" ry="${3.5*r}" fill="${data.skin}"/>`
+      svg += `<ellipse cx="${41*r}" cy="${52*r}" rx="${3.5*r}" ry="${3.5*r}" fill="${data.skin}"/>`
       break
     case 'hoodie':
       svg += `<rect x="${8*r}" y="${32*r}" width="${32*r}" height="${24*r}" rx="${5*r}" fill="${data.shirt}"/>`
-      svg += `<path d="M ${18*r} ${30*r} Q ${16*r} ${34*r} ${18*r} ${38*r} Q ${24*r} ${42*r} ${30*r} ${38*r} Q ${32*r} ${34*r} ${30*r} ${30*r}" fill="${data.shirt}" stroke="rgba(63,185,80,0.3)" stroke-width="${1*r}"/>`
-      svg += `<line x1="${20*r}" y1="${40*r}" x2="${24*r}" y2="${48*r}" stroke="rgba(63,185,80,0.2)" stroke-width="${1*r}"/>`
-      svg += `<line x1="${28*r}" y1="${40*r}" x2="${24*r}" y2="${48*r}" stroke="rgba(63,185,80,0.2)" stroke-width="${1*r}"/>`
+      svg += `<path d="M ${17*r} ${30*r} Q ${15*r} ${35*r} ${17*r} ${39*r} Q ${24*r} ${44*r} ${31*r} ${39*r} Q ${33*r} ${35*r} ${31*r} ${30*r}" fill="${data.shirt}" stroke="rgba(63,185,80,0.35)" stroke-width="${1*r}"/>`
+      svg += `<line x1="${20*r}" y1="${40*r}" x2="${24*r}" y2="${49*r}" stroke="rgba(63,185,80,0.2)" stroke-width="${1*r}" stroke-linecap="round"/>`
+      svg += `<line x1="${28*r}" y1="${40*r}" x2="${24*r}" y2="${49*r}" stroke="rgba(63,185,80,0.2)" stroke-width="${1*r}" stroke-linecap="round"/>`
+      svg += `<rect x="${19*r}" y="${42*r}" width="${10*r}" height="${6*r}" rx="${2*r}" fill="rgba(63,185,80,0.08)"/>`
       svg += `<rect x="${4*r}" y="${34*r}" width="${6*r}" height="${16*r}" rx="${3*r}" fill="${data.shirt}"/>`
       svg += `<rect x="${38*r}" y="${34*r}" width="${6*r}" height="${16*r}" rx="${3*r}" fill="${data.shirt}"/>`
-      svg += `<ellipse cx="${7*r}" cy="${52*r}" rx="${3*r}" ry="${3*r}" fill="${data.skin}"/>`
-      svg += `<ellipse cx="${41*r}" cy="${52*r}" rx="${3*r}" ry="${3*r}" fill="${data.skin}"/>`
+      svg += `<ellipse cx="${7*r}" cy="${52*r}" rx="${3.5*r}" ry="${3.5*r}" fill="${data.skin}"/>`
+      svg += `<ellipse cx="${41*r}" cy="${52*r}" rx="${3.5*r}" ry="${3.5*r}" fill="${data.skin}"/>`
       break
     case 'polo':
       svg += `<rect x="${8*r}" y="${32*r}" width="${32*r}" height="${24*r}" rx="${5*r}" fill="${data.shirt}"/>`
-      svg += `<path d="M ${20*r} ${30*r} L ${20*r} ${36*r} Q ${24*r} ${38*r} ${28*r} ${36*r} L ${28*r} ${30*r}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="${1*r}"/>`
-      svg += `<circle cx="${24*r}" cy="${34*r}" r="${1*r}" fill="rgba(255,255,255,0.15)"/>`
+      svg += `<path d="M ${19*r} ${30*r} L ${19*r} ${37*r} Q ${24*r} ${39*r} ${29*r} ${37*r} L ${29*r} ${30*r}" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="${1*r}"/>`
+      svg += `<circle cx="${24*r}" cy="${34*r}" r="${1*r}" fill="rgba(255,255,255,0.12)"/>`
+      svg += `<circle cx="${24*r}" cy="${37*r}" r="${1*r}" fill="rgba(255,255,255,0.08)"/>`
       svg += `<rect x="${4*r}" y="${34*r}" width="${6*r}" height="${14*r}" rx="${3*r}" fill="${data.shirt}"/>`
       svg += `<rect x="${38*r}" y="${34*r}" width="${6*r}" height="${14*r}" rx="${3*r}" fill="${data.shirt}"/>`
-      svg += `<ellipse cx="${7*r}" cy="${50*r}" rx="${3*r}" ry="${3*r}" fill="${data.skin}"/>`
-      svg += `<ellipse cx="${41*r}" cy="${50*r}" rx="${3*r}" ry="${3*r}" fill="${data.skin}"/>`
+      svg += `<ellipse cx="${7*r}" cy="${50*r}" rx="${3.5*r}" ry="${3.5*r}" fill="${data.skin}"/>`
+      svg += `<ellipse cx="${41*r}" cy="${50*r}" rx="${3.5*r}" ry="${3.5*r}" fill="${data.skin}"/>`
       break
     case 'vest':
       svg += `<rect x="${8*r}" y="${32*r}" width="${32*r}" height="${24*r}" rx="${5*r}" fill="#253545"/>`
       svg += `<rect x="${12*r}" y="${32*r}" width="${24*r}" height="${24*r}" rx="${3*r}" fill="${data.shirt}"/>`
-      svg += `<path d="M ${14*r} ${32*r} L ${12*r} ${36*r} L ${20*r} ${36*r} L ${22*r} ${32*r} Z" fill="rgba(255,255,255,0.05)"/>`
+      svg += `<path d="M ${14*r} ${32*r} L ${12*r} ${37*r} L ${20*r} ${37*r} L ${22*r} ${32*r} Z" fill="rgba(255,255,255,0.04)"/>`
+      svg += `<rect x="${22*r}" y="${34*r}" width="${4*r}" height="${8*r}" rx="${1*r}" fill="rgba(255,255,255,0.03)"/>`
       svg += `<rect x="${4*r}" y="${34*r}" width="${6*r}" height="${16*r}" rx="${3*r}" fill="#253545"/>`
       svg += `<rect x="${38*r}" y="${34*r}" width="${6*r}" height="${16*r}" rx="${3*r}" fill="#253545"/>`
-      svg += `<ellipse cx="${7*r}" cy="${52*r}" rx="${3*r}" ry="${3*r}" fill="${data.skin}"/>`
-      svg += `<ellipse cx="${41*r}" cy="${52*r}" rx="${3*r}" ry="${3*r}" fill="${data.skin}"/>`
+      svg += `<ellipse cx="${7*r}" cy="${52*r}" rx="${3.5*r}" ry="${3.5*r}" fill="${data.skin}"/>`
+      svg += `<ellipse cx="${41*r}" cy="${52*r}" rx="${3.5*r}" ry="${3.5*r}" fill="${data.skin}"/>`
       break
     case 'blouse':
       svg += `<rect x="${8*r}" y="${32*r}" width="${32*r}" height="${24*r}" rx="${5*r}" fill="${data.shirt}"/>`
-      svg += `<path d="M ${18*r} ${30*r} Q ${14*r} ${34*r} ${16*r} ${38*r}" stroke="rgba(255,255,255,0.1)" stroke-width="${0.8*r}" fill="none"/>`
-      svg += `<path d="M ${30*r} ${30*r} Q ${34*r} ${34*r} ${32*r} ${38*r}" stroke="rgba(255,255,255,0.1)" stroke-width="${0.8*r}" fill="none"/>`
+      svg += `<path d="M ${18*r} ${30*r} Q ${13*r} ${35*r} ${15*r} ${40*r}" stroke="rgba(255,255,255,0.08)" stroke-width="${0.8*r}" fill="none"/>`
+      svg += `<path d="M ${30*r} ${30*r} Q ${35*r} ${35*r} ${33*r} ${40*r}" stroke="rgba(255,255,255,0.08)" stroke-width="${0.8*r}" fill="none"/>`
+      svg += `<path d="M ${20*r} ${32*r} Q ${24*r} ${35*r} ${28*r} ${32*r}" fill="rgba(255,255,255,0.04)"/>`
       svg += `<rect x="${4*r}" y="${34*r}" width="${6*r}" height="${16*r}" rx="${3*r}" fill="${data.shirt}"/>`
       svg += `<rect x="${38*r}" y="${34*r}" width="${6*r}" height="${16*r}" rx="${3*r}" fill="${data.shirt}"/>`
-      svg += `<ellipse cx="${7*r}" cy="${52*r}" rx="${3*r}" ry="${3*r}" fill="${data.skin}"/>`
-      svg += `<ellipse cx="${41*r}" cy="${52*r}" rx="${3*r}" ry="${3*r}" fill="${data.skin}"/>`
+      svg += `<ellipse cx="${7*r}" cy="${52*r}" rx="${3.5*r}" ry="${3.5*r}" fill="${data.skin}"/>`
+      svg += `<ellipse cx="${41*r}" cy="${52*r}" rx="${3.5*r}" ry="${3.5*r}" fill="${data.skin}"/>`
       break
     default:
       svg += `<rect x="${8*r}" y="${32*r}" width="${32*r}" height="${24*r}" rx="${5*r}" fill="${data.shirt}"/>`
       svg += `<rect x="${4*r}" y="${34*r}" width="${6*r}" height="${16*r}" rx="${3*r}" fill="${data.shirt}"/>`
       svg += `<rect x="${38*r}" y="${34*r}" width="${6*r}" height="${16*r}" rx="${3*r}" fill="${data.shirt}"/>`
-      svg += `<ellipse cx="${7*r}" cy="${52*r}" rx="${3*r}" ry="${3*r}" fill="${data.skin}"/>`
-      svg += `<ellipse cx="${41*r}" cy="${52*r}" rx="${3*r}" ry="${3*r}" fill="${data.skin}"/>`
+      svg += `<ellipse cx="${7*r}" cy="${52*r}" rx="${3.5*r}" ry="${3.5*r}" fill="${data.skin}"/>`
+      svg += `<ellipse cx="${41*r}" cy="${52*r}" rx="${3.5*r}" ry="${3.5*r}" fill="${data.skin}"/>`
   }
   return svg
 }
@@ -1123,7 +1177,7 @@ async function loadMission() {
 .office3d-viewport {
   flex: 1; overflow: auto; display: flex; align-items: center; justify-content: center;
   padding: 50px 16px 16px;
-  background: radial-gradient(ellipse at 50% 40%, #161d2a 0%, #0c1018 65%);
+  background: radial-gradient(ellipse at 50% 35%, #1a2435 0%, #111925 35%, #0c1018 70%);
   perspective: 1400px; perspective-origin: 50% 20%;
 }
 .office3d-scene {
@@ -1134,28 +1188,34 @@ async function loadMission() {
 .floor-base {
   position: absolute; inset: -20px; z-index: 0; pointer-events: none;
   transform: translateZ(0);
+  background: radial-gradient(ellipse at 50% 45%, rgba(30,38,55,0.6) 0%, rgba(12,16,24,0.95) 70%);
 }
 .floor-grid {
   display: grid; grid-template-columns: repeat(16, 1fr); grid-template-rows: repeat(12, 1fr);
   width: 100%; height: 100%;
 }
 .floor-cell {
-  border: 1px solid rgba(200,200,200,0.04);
-  background: rgba(180,180,180,0.015);
+  border: 1px solid rgba(100,140,200,0.06);
+  background: rgba(80,120,180,0.015);
+  transition: background 0.5s;
 }
-.floor-cell:nth-child(even) { background: rgba(180,180,180,0.025); }
+.floor-cell:nth-child(even) { background: rgba(80,120,180,0.03); }
+.floor-cell:nth-child(3n) { background: rgba(100,140,200,0.02); }
 
 .hallway-h {
   position: absolute; left: 20px; right: 20px; height: 60px;
-  background: rgba(200,190,170,0.03);
-  border-top: 1px solid rgba(200,200,200,0.05);
-  border-bottom: 1px solid rgba(200,200,200,0.05);
+  background: linear-gradient(90deg, rgba(240,136,62,0.02), rgba(200,190,170,0.04), rgba(240,136,62,0.02));
+  border-top: 1px solid rgba(200,200,200,0.06);
+  border-bottom: 1px solid rgba(200,200,200,0.06);
+  box-shadow: inset 0 0 30px rgba(240,136,62,0.02);
 }
 .top-hallway { top: 254px; }
 .bottom-hallway { top: 490px; }
 .hallway-v {
   position: absolute; top: 50px; bottom: 50px; width: 40px;
-  background: rgba(200,190,170,0.02);
+  background: linear-gradient(180deg, rgba(200,190,170,0.01), rgba(200,190,170,0.04), rgba(200,190,170,0.01));
+  border-left: 1px solid rgba(200,200,200,0.04);
+  border-right: 1px solid rgba(200,200,200,0.04);
 }
 .left-hallway { left: 0; }
 .right-hallway { right: 0; }
@@ -1166,11 +1226,11 @@ async function loadMission() {
 }
 .hq-banner-bg {
   background: linear-gradient(135deg, #1a2438, #0f1623);
-  border: 2px solid rgba(240,136,62,0.3);
-  border-radius: 10px;
-  padding: 6px 24px;
-  display: flex; align-items: center; gap: 10px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.5), 0 0 20px rgba(240,136,62,0.08);
+  border: 2px solid rgba(240,136,62,0.35);
+  border-radius: 12px;
+  padding: 8px 28px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6), 0 0 30px rgba(240,136,62,0.1), inset 0 1px 0 rgba(255,255,255,0.05);
 }
 .hq-logo { width: 22px; height: 22px; }
 .hq-banner-text {
@@ -1216,16 +1276,17 @@ async function loadMission() {
 
 .dept-room {
   width: 178px; height: 200px; cursor: pointer;
-  background: rgba(25,30,40,0.95);
+  background: linear-gradient(180deg, rgba(25,30,42,0.97) 0%, rgba(18,22,32,0.98) 100%);
   border: 2px solid #2a2e38;
-  border-radius: 4px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.03);
 }
-.dept-room:hover { transform: translateZ(20px); border-color: var(--dept-color); }
+.dept-room:hover { transform: translateZ(20px); border-color: var(--dept-color); box-shadow: 0 6px 20px rgba(0,0,0,0.4), 0 0 15px var(--dept-glow); }
 .dept-room.active {
-  box-shadow: 0 0 20px var(--dept-glow), 0 16px 0 -1px rgba(0,0,0,0.3);
+  box-shadow: 0 0 25px var(--dept-glow), 0 8px 24px rgba(0,0,0,0.4), inset 0 0 20px rgba(255,255,255,0.01);
   border-color: var(--dept-color);
 }
-.dept-room.focused { border-color: var(--dept-color); box-shadow: 0 0 30px var(--dept-glow); }
+.dept-room.focused { border-color: var(--dept-color); box-shadow: 0 0 35px var(--dept-glow), 0 8px 24px rgba(0,0,0,0.4); }
 
 .room-back-wall {
   position: absolute; top: 0; left: 0; right: 0; height: 32px;
@@ -1263,6 +1324,7 @@ async function loadMission() {
 .room-interior {
   position: absolute; top: 34px; left: 6px; right: 6px; bottom: 8px;
   overflow: hidden;
+  background: radial-gradient(ellipse at 50% 20%, rgba(255,255,255,0.02), transparent 70%);
 }
 
 .wall-screen {
@@ -1310,50 +1372,58 @@ async function loadMission() {
 }
 .desk-l-top {
   width: 80px; height: 10px;
-  background: linear-gradient(180deg, #8B7355, #6B5B45);
+  background: linear-gradient(180deg, #9B8365, #7B6B55, #6B5B45);
   border-radius: 2px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
 }
 .desk-l-side {
   width: 10px; height: 30px;
   background: linear-gradient(90deg, #8B7355, #6B5B45);
   border-radius: 0 0 2px 2px;
-  box-shadow: 2px 0 4px rgba(0,0,0,0.2);
+  box-shadow: 2px 0 6px rgba(0,0,0,0.3);
 }
 
 .desk-monitor {
-  position: absolute; top: -20px; left: 16px;
+  position: absolute; top: -22px; left: 14px;
 }
 .monitor-screen {
-  width: 28px; height: 18px;
-  background: #0a0e16;
+  width: 32px; height: 20px;
+  background: linear-gradient(135deg, #0a0e16, #0f1520);
   border: 1.5px solid #3a3e48;
-  border-radius: 2px;
+  border-radius: 3px;
+  box-shadow: 0 0 3px rgba(0,0,0,0.3);
 }
 .monitor-screen.on {
-  background: #0f1a2a;
+  background: linear-gradient(135deg, #0f1a2a, #142240);
   border-color: #4a6080;
-  box-shadow: 0 0 6px rgba(88,166,255,0.15);
+  box-shadow: 0 0 8px rgba(88,166,255,0.2), 0 0 20px rgba(88,166,255,0.06);
+  animation: screenGlow 3s ease-in-out infinite;
+}
+@keyframes screenGlow {
+  0%, 100% { box-shadow: 0 0 8px rgba(88,166,255,0.2), 0 0 20px rgba(88,166,255,0.06); }
+  50% { box-shadow: 0 0 12px rgba(88,166,255,0.3), 0 0 30px rgba(88,166,255,0.1); }
 }
 .monitor-stand {
-  width: 8px; height: 4px; margin: 0 auto;
-  background: #555;
+  width: 8px; height: 5px; margin: 0 auto;
+  background: linear-gradient(180deg, #666, #444);
   border-radius: 0 0 2px 2px;
 }
 
 .desk-items {
-  position: absolute; top: -4px; left: 50px;
+  position: absolute; top: -4px; left: 52px;
 }
 .desk-keyboard {
-  width: 20px; height: 6px;
-  background: #3a3e48;
+  width: 22px; height: 7px;
+  background: linear-gradient(180deg, #444850, #3a3e48);
   border-radius: 1px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.3);
 }
 .desk-mouse {
-  width: 5px; height: 7px;
-  background: #3a3e48;
-  border-radius: 2px;
-  position: absolute; left: 24px; top: 0;
+  width: 6px; height: 8px;
+  background: linear-gradient(180deg, #4a4e58, #3a3e48);
+  border-radius: 3px;
+  position: absolute; left: 26px; top: 0;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
 }
 
 .office-chair-wrapper {
@@ -1361,29 +1431,31 @@ async function loadMission() {
 }
 .office-chair { position: relative; }
 .chair-cushion {
-  width: 18px; height: 14px;
-  background: #1a1e28;
-  border: 1px solid #2a2e38;
-  border-radius: 3px;
+  width: 20px; height: 15px;
+  background: linear-gradient(135deg, #222838, #1a1e28);
+  border: 1px solid #2e3240;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
 .chair-base {
-  width: 12px; height: 3px; margin: 1px auto 0;
-  background: #333;
-  border-radius: 0 0 2px 2px;
+  width: 14px; height: 4px; margin: 1px auto 0;
+  background: linear-gradient(180deg, #444, #333);
+  border-radius: 0 0 3px 3px;
 }
 
 .room-plant {
   position: absolute; bottom: 2px; right: 4px;
 }
 .pot {
-  width: 12px; height: 8px;
-  background: linear-gradient(180deg, #8B5E3C, #6B4830);
-  border-radius: 1px 1px 3px 3px;
+  width: 14px; height: 10px;
+  background: linear-gradient(180deg, #9B6E4C, #7B5838, #6B4830);
+  border-radius: 2px 2px 4px 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
 }
 .leaves {
-  font-size: 14px;
-  position: absolute; top: -14px; left: -2px;
-  filter: saturate(0.8);
+  font-size: 16px;
+  position: absolute; top: -16px; left: -3px;
+  filter: saturate(0.7) brightness(0.85);
 }
 
 .office-agent-name {
@@ -1409,12 +1481,16 @@ async function loadMission() {
 
 .command-center {
   left: 222px; top: 290px; width: 320px; height: 180px;
-  background: rgba(200,200,200,0.03);
-  border: none;
+  background: linear-gradient(135deg, rgba(200,200,200,0.03), rgba(240,136,62,0.02));
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 8px;
   transform: translateZ(8px);
 }
 .command-center::after { display: none; }
-.command-center.active { box-shadow: 0 0 30px rgba(240,136,62,0.06); }
+.command-center.active {
+  box-shadow: 0 0 40px rgba(240,136,62,0.08), inset 0 0 30px rgba(240,136,62,0.02);
+  border-color: rgba(240,136,62,0.15);
+}
 
 .conf-label {
   position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
@@ -1563,16 +1639,17 @@ async function loadMission() {
 }
 
 .observer-deck {
-  left: 340px; top: 750px; width: 90px; height: 40px;
-  background: rgba(240,136,62,0.06);
-  border: 1px solid rgba(240,136,62,0.2);
-  border-radius: 8px;
+  left: 340px; top: 750px; width: 100px; height: 44px;
+  background: linear-gradient(135deg, rgba(240,136,62,0.08), rgba(240,136,62,0.04));
+  border: 1px solid rgba(240,136,62,0.25);
+  border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
   transform: translateZ(16px);
+  box-shadow: 0 2px 12px rgba(240,136,62,0.08), inset 0 0 15px rgba(240,136,62,0.03);
 }
-.you-seat { display: flex; align-items: center; gap: 6px; }
-.you-avatar { font-size: 14px; }
-.you-label { font-size: 11px; font-weight: 700; color: #f0883e; }
+.you-seat { display: flex; align-items: center; gap: 8px; }
+.you-avatar { font-size: 16px; }
+.you-label { font-size: 11px; font-weight: 800; color: #f0883e; letter-spacing: 0.5px; }
 
 .agent-walker {
   position: absolute; z-index: 10;
@@ -1586,38 +1663,76 @@ async function loadMission() {
   filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
 }
 .walker-shadow {
-  width: 36px; height: 12px;
-  background: radial-gradient(ellipse, rgba(0,0,0,0.35) 0%, transparent 70%);
+  width: 40px; height: 14px;
+  background: radial-gradient(ellipse, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.15) 40%, transparent 70%);
   border-radius: 50%; margin-top: -4px;
   transform: translateZ(-22px);
+  transition: transform 0.3s, opacity 0.3s;
 }
-.agent-walker.is-idle .walker-billboard { animation: idleSway 4s ease-in-out infinite; }
-@keyframes idleSway { 0%, 100% { transform: rotateX(-50deg) translateY(0); } 25% { transform: rotateX(-50deg) translateY(-2px); } 75% { transform: rotateX(-50deg) translateY(1px); } }
-.agent-walker.is-walking .walker-billboard { animation: walkBob 0.35s ease-in-out infinite alternate; }
-@keyframes walkBob { from { transform: rotateX(-50deg) translateY(0) rotate(-2deg); } to { transform: rotateX(-50deg) translateY(-6px) rotate(2deg); } }
-.agent-walker.is-talking .walker-billboard { animation: talkBob 0.8s ease-in-out infinite; }
-@keyframes talkBob { 0%, 100% { transform: rotateX(-50deg) scale(1); } 50% { transform: rotateX(-50deg) scale(1.03); } }
-.agent-walker.is-seated .walker-billboard { animation: seatedBreathe 5s ease-in-out infinite; }
-@keyframes seatedBreathe { 0%, 100% { transform: rotateX(-50deg) scale(1); } 50% { transform: rotateX(-50deg) scale(1.01) translateY(-1px); } }
-.agent-walker.is-presenting .walker-billboard { animation: presentGesture 1.5s ease-in-out infinite; }
-@keyframes presentGesture { 0%, 100% { transform: rotateX(-50deg) scale(1); } 25% { transform: rotateX(-50deg) scale(1.05) translateY(-3px); } 75% { transform: rotateX(-50deg) scale(1.02); } }
-.agent-walker.is-focused .agent-body-wrap { filter: drop-shadow(0 0 10px var(--agent-color)); }
+.agent-walker.is-idle .walker-billboard { animation: idleSway 5s ease-in-out infinite; }
+@keyframes idleSway {
+  0%, 100% { transform: rotateX(-50deg) translateY(0) rotate(0deg); }
+  20% { transform: rotateX(-50deg) translateY(-2px) rotate(0.5deg); }
+  50% { transform: rotateX(-50deg) translateY(-3px) rotate(-0.3deg); }
+  80% { transform: rotateX(-50deg) translateY(-1px) rotate(0.2deg); }
+}
+.agent-walker.is-idle .walker-shadow { animation: idleShadow 5s ease-in-out infinite; }
+@keyframes idleShadow {
+  0%, 100% { transform: translateZ(-22px) scale(1); opacity: 0.35; }
+  50% { transform: translateZ(-22px) scale(0.92); opacity: 0.25; }
+}
+.agent-walker.is-walking .walker-billboard { animation: walkBob 0.32s ease-in-out infinite alternate; }
+@keyframes walkBob {
+  from { transform: rotateX(-50deg) translateY(0) rotate(-3deg) scaleY(0.97); }
+  to { transform: rotateX(-50deg) translateY(-7px) rotate(3deg) scaleY(1.02); }
+}
+.agent-walker.is-walking .walker-shadow { animation: walkShadow 0.32s ease-in-out infinite alternate; }
+@keyframes walkShadow {
+  from { transform: translateZ(-22px) scale(1); }
+  to { transform: translateZ(-22px) scale(0.8); }
+}
+.agent-walker.is-talking .walker-billboard { animation: talkBob 1.2s ease-in-out infinite; }
+@keyframes talkBob {
+  0%, 100% { transform: rotateX(-50deg) scale(1) rotateY(0deg); }
+  15% { transform: rotateX(-50deg) scale(1.02) rotateY(5deg); }
+  40% { transform: rotateX(-50deg) scale(1.04) rotateY(-3deg); }
+  65% { transform: rotateX(-50deg) scale(1.02) rotateY(4deg); }
+  85% { transform: rotateX(-50deg) scale(1.01) rotateY(-2deg); }
+}
+.agent-walker.is-seated .walker-billboard { animation: seatedBreathe 6s ease-in-out infinite; }
+@keyframes seatedBreathe {
+  0%, 100% { transform: rotateX(-50deg) scale(1) translateY(0); }
+  30% { transform: rotateX(-50deg) scale(1.01) translateY(-1px); }
+  60% { transform: rotateX(-50deg) scale(1) translateY(0); }
+}
+.agent-walker.is-presenting .walker-billboard { animation: presentGesture 2s ease-in-out infinite; }
+@keyframes presentGesture {
+  0%, 100% { transform: rotateX(-50deg) scale(1) translateY(0); }
+  20% { transform: rotateX(-50deg) scale(1.06) translateY(-4px) rotateY(3deg); }
+  50% { transform: rotateX(-50deg) scale(1.03) translateY(-2px) rotateY(-2deg); }
+  75% { transform: rotateX(-50deg) scale(1.05) translateY(-3px) rotateY(2deg); }
+}
+.agent-walker.is-focused .agent-body-wrap { filter: drop-shadow(0 0 12px var(--agent-color)) drop-shadow(0 0 4px var(--agent-color)); }
 .agent-body-wrap { display: block; border-radius: 50%; transition: filter 0.3s; }
-.walker-name { font-size: 9px; font-weight: 700; text-align: center; margin-top: 2px; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,0.8); }
+.walker-name { font-size: 9px; font-weight: 700; text-align: center; margin-top: 2px; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,0.8), 0 0 8px rgba(0,0,0,0.4); }
 
 .speech-bubble {
-  position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
-  background: rgba(10,14,20,0.94); border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 10px 10px 10px 2px; padding: 5px 9px; font-size: 9px; color: #c9d1d9;
-  white-space: nowrap; max-width: 160px; overflow: hidden; text-overflow: ellipsis;
-  backdrop-filter: blur(8px); box-shadow: 0 4px 16px rgba(0,0,0,0.4);
-  animation: bubblePop 0.2s cubic-bezier(0.34,1.56,0.64,1) both; z-index: 40;
+  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  background: rgba(10,14,20,0.96); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px 12px 12px 2px; padding: 6px 10px; font-size: 9px; color: #c9d1d9;
+  white-space: nowrap; max-width: 170px; overflow: hidden; text-overflow: ellipsis;
+  backdrop-filter: blur(12px); box-shadow: 0 6px 20px rgba(0,0,0,0.5), 0 0 1px rgba(255,255,255,0.1);
+  animation: bubblePop 0.35s cubic-bezier(0.34,1.56,0.64,1) both; z-index: 40;
 }
-.speech-bubble::after { content: ''; position: absolute; bottom: -5px; left: 10px; border: 5px solid transparent; border-top-color: rgba(255,255,255,0.1); }
-.speech-bubble.debate { border-color: rgba(240,136,62,0.3); color: #f0883e; }
-.speech-bubble.reaction { border-color: rgba(63,185,80,0.3); color: #3fb950; }
-.speech-bubble.info { border-color: rgba(88,166,255,0.3); color: #79c0ff; }
-@keyframes bubblePop { from { opacity: 0; transform: translateX(-50%) scale(0.7); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
+.speech-bubble::after { content: ''; position: absolute; bottom: -6px; left: 12px; border: 6px solid transparent; border-top-color: rgba(255,255,255,0.12); }
+.speech-bubble.debate { border-color: rgba(240,136,62,0.4); color: #f0883e; box-shadow: 0 6px 20px rgba(0,0,0,0.5), 0 0 8px rgba(240,136,62,0.1); }
+.speech-bubble.reaction { border-color: rgba(63,185,80,0.4); color: #3fb950; box-shadow: 0 6px 20px rgba(0,0,0,0.5), 0 0 8px rgba(63,185,80,0.1); }
+.speech-bubble.info { border-color: rgba(88,166,255,0.4); color: #79c0ff; box-shadow: 0 6px 20px rgba(0,0,0,0.5), 0 0 8px rgba(88,166,255,0.1); }
+@keyframes bubblePop {
+  0% { opacity: 0; transform: translateX(-50%) scale(0.5) translateY(8px); }
+  60% { opacity: 1; transform: translateX(-50%) scale(1.05) translateY(-2px); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1) translateY(0); }
+}
 
 .thinking-dots { display: flex; gap: 3px; justify-content: center; margin-top: 3px; }
 .thinking-dots span { width: 4px; height: 4px; border-radius: 50%; background: #a371f7; animation: dotBounce 1.4s ease-in-out infinite; }
@@ -1773,12 +1888,12 @@ async function loadMission() {
 }
 .wb-surface {
   width: 90px; height: 56px;
-  background: linear-gradient(180deg, #f5f3ee, #ebe8e0);
+  background: linear-gradient(180deg, #f5f3ee, #ebe8e0, #e5e2da);
   border: 2px solid #8B7355;
-  border-radius: 2px;
+  border-radius: 3px;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.3), inset 0 0 0 1px rgba(255,255,255,0.3);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(255,255,255,0.3), 0 0 15px rgba(255,255,255,0.03);
 }
 .wb-title {
   position: absolute; top: 3px; left: 5px;

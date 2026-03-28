@@ -304,6 +304,20 @@ const liveAgents = ref(agents.map(a => ({ ...a, status: 'idle', currentTask: nul
               </div>
             </div>
           </div>
+
+          <div class="video-section">
+            <h2 class="section-title">See It In Action</h2>
+            <p class="section-subtitle">Watch how your AI team builds a complete business kit from a single description.</p>
+            <div class="video-embed-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/Kcb1W5o0mLM?rel=0&modestbranding=1&color=white"
+                title="SellMySkill Product Overview"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
         </div>
 
         <!-- Headquarters Tab -->
@@ -720,6 +734,30 @@ const liveAgents = ref(agents.map(a => ({ ...a, status: 'idle', currentTask: nul
 .agent-current-task { padding: 9px 12px; background: rgba(240,136,62,0.06); border: 1px solid rgba(240,136,62,0.15); border-radius: 10px; margin-top: 10px; }
 .current-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: #f0883e; font-weight: 600; margin-bottom: 2px; }
 .current-task { font-size: 13px; color: #c9d1d9; }
+
+.video-section {
+  margin-bottom: 52px;
+}
+.video-embed-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-bottom: 56.25%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.4), 0 0 60px rgba(240,136,62,0.06);
+  background: #000;
+}
+.video-embed-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
 
 .collab-section { margin-bottom: 16px; }
 .section-subtitle { font-size: 15px; color: #8b949e; margin: 6px 0 22px; max-width: 600px; }
