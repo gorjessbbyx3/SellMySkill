@@ -1,6 +1,7 @@
 modules = ["python-3.12", "vue-node-20", "nodejs-20", "web", "postgresql-16"]
 [agent]
 expertMode = true
+integrations = ["github:1.0.0"]
 
 [nix]
 channel = "stable-25_05"
@@ -61,5 +62,5 @@ JWT_SECRET = "a2342e489e3ccbd3ae286a70dc9b1d3034353d2a03c2660c6dcf67bef91b16c0"
 
 [deployment]
 deploymentTarget = "autoscale"
-run = ["python3", "server_main.py", "--host", "0.0.0.0", "--port", "5000"]
-build = ["bash", "-c", "cd frontend && npm install --include=dev && npm run build"]
+run = ["sh", "-c", "python3 server_main.py --host 0.0.0.0 --port 5000"]
+build = ["sh", "-c", "cd frontend && npm install --include=dev && npm run build"]
